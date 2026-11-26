@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledgerly — Household Budget Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">L</div>
+    <div>
+      <h1>Ledgerly</h1>
+      <p>Household Budget Dashboard</p>
+    </div>
+  </div>
+  <div class="month-nav" role="navigation" aria-label="Month navigation">
+    <button id="prevMonth" class="nav-btn" aria-label="Previous month">&#8249;</button>
+    <div class="month-label">
+      <span id="monthName">—</span>
+      <small id="monthRange">—</small>
+    </div>
+    <button id="nextMonth" class="nav-btn" aria-label="Next month">&#8250;</button>
+    <button id="todayBtn" class="btn btn-ghost">Today</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Summary cards -->
+  <section class="cards" aria-label="Monthly summary">
+    <article class="card card-income">
+      <span class="card-label">Income</span>
+      <strong id="sumIncome">$0.00</strong>
+      <small id="sumIncomeCount">0 transactions</small>
+    </article>
+    <article class="card card-expense">
+      <span class="card-label">Expenses</span>
+      <strong id="sumExpense">$0.00</strong>
+      <small id="sumExpenseCount">0 transactions</small>
+    </article>
+    <article class="card card-balance">
+      <span class="card-label">Balance</span>
+      <strong id="sumBalance">$0.00</strong>
+      <small id="sumBalanceNote">—</small>
+    </article>
+    <article class="card card-rate">
+      <span class="card-label">Savings Rate</span>
+      <strong id="sumRate">0%</strong>
+      <small>of income kept this month</small>
+    </article>
+  </section>
+
+  <div class="grid">
+    <!-- Left column -->
+    <div class="col-main">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="formTitle">Add Transaction</h2>
+          <button id="cancelEdit" class="btn btn-ghost hidden">Cancel edit</button>
+        </div>
+        <form id="txForm" autocomplete="off">
+          <input type="hidden" id="txId">
+          <div class="seg" role="radiogroup" aria-label="Transaction type">
+            <button type="button" id="typeExpense" class="seg-btn active">Expense</button>
+            <button type="button" id="typeIncome" class="seg-btn">Income</button>
+          </div>
+          <div class="form-row">
+            <label>Amount
+              <input type="number" id="txAmount" min="0.01" step="0.01" placeholder="0.00" required>
+            </label>
+            <label>Date
+              <input type="date" id="txDate" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Category
+              <select id="txCategory" required></select>
+            </label>
+            <label>Note
+              <input type="text" id="txNote" maxlength="80" placeholder="e.g. Weekly groceries">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Add Transaction</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Transactions</h2>
+          <div class="panel-actions">
+            <button id="exportCsv" class="btn btn-ghost">Export CSV</button>
+            <button id="clearSample" class="btn btn-ghost btn-danger-ghost">Clear sample data</button>
+          </div>
+        </div>
+        <div id="txEmpty" class="empty hidden">No transactions this month yet. Add your first one above.</div>
+        <ul id="txList" class="tx-list"></ul>
+      </section>
+    </div>
+
+    <!-- Right column -->
+    <div class="col-side">
+      <section class="panel">
+        <div class="panel-head"><h2>Spending by Category</h2></div>
+        <canvas id="catChart" width="640" height="360" aria-label="Category spending chart"></canvas>
+        <div id="catBars" class="cat-bars"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Monthly Budgets</h2></div>
+        <div id="budgetList" class="budget-list"></div>
+        <p class="hint">Set a limit per category — bars turn amber near the limit and red when you go over.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Savings Goal</h2></div>
+        <form id="goalForm" autocomplete="off">
+          <label>Goal name
+            <input type="text" id="goalName" maxlength="40" placeholder="e.g. Emergency fund">
+          </label>
+          <div class="form-row">
+            <label>Target ($)
+              <input type="number" id="goalTarget" min="0" step="0.01" placeholder="10000">
+            </label>
+            <label>Saved so far ($)
+              <input type="number" id="goalSaved" min="0" step="0.01" placeholder="0">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save Goal</button>
+        </form>
+        <div class="goal-progress">
+          <div class="goal-meta"><span id="goalLabel">No goal set</span><strong id="goalPct">0%</strong></div>
+          <div class="bar"><div id="goalBar" class="bar-fill goal-fill" style="width:0%"></div></div>
+          <small id="goalRemaining"></small>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ledgerly runs entirely in your browser. Your data never leaves this device — it is stored in localStorage.</p>
+    <p>Built by AIONAGENT.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
